@@ -1,0 +1,66 @@
+﻿@model AddVillainPage
+
+@{
+    ViewData["Title"] = "Добавить злодея";
+}
+
+<h1>Добавить злодея</h1>
+
+<form asp-controller="Villain" asp-action="Add" method="post">
+
+    <div class="form-group mb-3">
+        <label class="control-label">Имя:</label>
+        <input asp-for="@Model.Villain.Name" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationAddVillain.IncorrectName))
+        {
+            <p class="text-danger">@Model.ValidationAddVillain.IncorrectName</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Часть:</label>
+        <input asp-for="@Model.Villain.Part" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationAddVillain.IncorrectPart))
+        {
+            <p class="text-danger">@Model.ValidationAddVillain.IncorrectPart</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Стенд:</label>
+        <input asp-for="@Model.Villain.Stand" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationAddVillain.IncorrectStand))
+        {
+            <p class="text-danger">@Model.ValidationAddVillain.IncorrectStand</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Описание:</label>
+        <textarea asp-for="@Model.Villain.Description" class="form-control" rows="3"></textarea>
+        @if (!string.IsNullOrEmpty(Model.ValidationAddVillain.IncorrectDescription))
+        {
+            <p class="text-danger">@Model.ValidationAddVillain.IncorrectDescription</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Ссылка на фотографию:</label>
+        <input asp-for="@Model.Villain.UrlPhoto" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationAddVillain.IncorrectUrlPhoto))
+        {
+            <p class="text-danger">@Model.ValidationAddVillain.IncorrectUrlPhoto</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Уровень опасности (1–10):</label>
+        <input asp-for="@Model.Villain.DangerLevel" type="number" min="1" max="10" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationAddVillain.IncorrectDangerLevel))
+        {
+            <p class="text-danger">@Model.ValidationAddVillain.IncorrectDangerLevel</p>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-danger">Сохранить</button>
+</form>

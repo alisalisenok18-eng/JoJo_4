@@ -1,0 +1,32 @@
+﻿@model FavoriteCharacterPage
+
+@{
+    ViewData["Title"] = Model.Character.Name;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <img src="@Model.Character.UrlPhoto" class="img-fluid rounded mb-3" alt="@Model.Character.Name" />
+        </div>
+        <div class="col-md-6">
+            <h2 class="mb-3">@Model.Character.Name</h2>
+            <p class="text-muted mb-4">@Model.Character.Part</p>
+            <p><strong>Стенд:</strong> @Model.Character.Stand</p>
+            <p class="mb-4">@Model.Character.Description</p>
+
+            <a asp-controller="Home" asp-action="Index" class="link-primary">Назад</a>
+
+            @if (Model.IsFavorite)
+            {
+                <a asp-controller="Home" asp-action="RemoveFavorite" asp-route-id="@Model.Character.Id"
+                   class="btn btn-danger">Удалить из избранного</a>
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="AddFavorite" asp-route-id="@Model.Character.Id"
+                   class="btn btn-success">Добавить в избранное</a>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@model List<Character>
+
+@{
+    ViewData["Title"] = "Любимые персонажи";
+}
+
+<h1 class="my-4">★ Любимые персонажи</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        Пока нет любимых персонажей.
+        <a asp-controller="Home" asp-action="Index">Перейти к списку</a> и добавьте кого-нибудь в избранное.
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var c in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="@c.UrlPhoto" class="card-img-top" alt="@c.Name"
+                         style="object-fit: cover; height: 400px;" />
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@c.Name</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@c.Part</h6>
+                        <p class="card-text"><strong>Стенд:</strong> @c.Stand</p>
+                        <div class="mt-auto d-flex gap-2">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@c.Id"
+                               class="btn btn-primary">Подробнее</a>
+                            <a asp-controller="Favorite" asp-action="Remove" asp-route-id="@c.Id"
+                               class="btn btn-outline-danger">Удалить</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

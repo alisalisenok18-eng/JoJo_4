@@ -1,0 +1,59 @@
+﻿@model EditCharacterPage
+
+@{
+    ViewData["Title"] = "Редактировать персонажа";
+}
+
+<h1>Редактировать персонажа</h1>
+
+<form asp-controller="Home" asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Character.Id" />
+
+    <div class="form-group mb-3">
+        <label class="control-label">Имя:</label>
+        <input asp-for="Character.Name" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationEditCharacter.IncorrectName))
+        {
+            <p class="text-danger">@Model.ValidationEditCharacter.IncorrectName</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Часть:</label>
+        <input asp-for="Character.Part" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationEditCharacter.IncorrectPart))
+        {
+            <p class="text-danger">@Model.ValidationEditCharacter.IncorrectPart</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Стенд:</label>
+        <input asp-for="Character.Stand" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationEditCharacter.IncorrectStand))
+        {
+            <p class="text-danger">@Model.ValidationEditCharacter.IncorrectStand</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Описание:</label>
+        <textarea asp-for="Character.Description" class="form-control" rows="3"></textarea>
+        @if (!string.IsNullOrEmpty(Model.ValidationEditCharacter.IncorrectDescription))
+        {
+            <p class="text-danger">@Model.ValidationEditCharacter.IncorrectDescription</p>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="control-label">Ссылка на фотографию:</label>
+        <input asp-for="Character.UrlPhoto" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.ValidationEditCharacter.IncorrectUrlPhoto))
+        {
+            <p class="text-danger">@Model.ValidationEditCharacter.IncorrectUrlPhoto</p>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>
